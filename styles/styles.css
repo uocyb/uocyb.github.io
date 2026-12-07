@@ -1162,6 +1162,10 @@ summary {
   padding: 8px 15px 28px 15px;
 }
 
+.track-columns.track-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .track-col {
   border: solid 5px #D1D3D4;
   background: rgba(255, 255, 255, 0.94);
