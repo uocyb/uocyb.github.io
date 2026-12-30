@@ -5,7 +5,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Fall 2026 schedule for the University of Oregon Cybersecurity Club: Thursday General Meetings and Tuesday Workshops.">
+	<meta name="description" content="Fall 2026 and Winter 2027 schedules for the University of Oregon Cybersecurity Club: Thursday General Meetings and Tuesday Workshops.">
 	<meta name="keywords" content="University, of, Oregon, Cybersecurity, Club, UO, cyber, security, clubs, ctf">
 	<meta name="google-site-verification" content="Ykx8mQAHi4WhIP6vn9zxa6az8s_-HGDF5lAEs9fTf4Y" />
 	<title>Calendar | University of Oregon Cybersecurity Club</title>
@@ -47,6 +47,7 @@
 		<canvas id="parallaxCanvas"></canvas>
 
 		<div class="content">
+			<div class="term-panel" id="term-fall" role="tabpanel" hidden>
 			<h1 class="title">FALL 2026 SCHEDULE</h1>
 
 			<p class="schedule-lede">
@@ -60,7 +61,13 @@
 
 
 			<section class="tracks" aria-labelledby="tracks-heading">
-				<h2 id="tracks-heading">&gt; weekly-tracks</h2>
+				<div class="tracks-heading-row">
+					<h2 id="tracks-heading">&gt; weekly-tracks</h2>
+					<div class="term-switch-group" role="group" aria-label="Schedule term">
+						<button type="button" class="term-switch" data-term="fall">Fall 2026</button>
+						<button type="button" class="term-switch" data-term="winter">Winter 2027</button>
+					</div>
+				</div>
 				<div class="track-columns">
 					<div class="track-col track-thu">
 						<header class="track-header">
@@ -222,6 +229,107 @@
 				</div>
 			</section>
 
+			</div>
+
+			<div class="term-panel" id="term-winter" role="tabpanel">
+			<h1 class="title">WINTER 2027 SCHEDULE</h1>
+
+			<p class="schedule-lede">
+				Thursday General Meetings run 6:10–8:00 PM in the Visualization Lab (PSC B006). Room or time can change for a specific session, so check the <a href="calendar.html#live-cal-heading" target="_blank" rel="noopener">live calendar</a>.
+			</p>
+
+			<div class="schedule-legend" aria-label="Winter 2027 schedule legend">
+				<span class="pill pill-public">Thursday</span>
+			</div>
+
+			<section class="tracks" aria-labelledby="winter-tracks-heading">
+				<div class="tracks-heading-row">
+					<h2 id="winter-tracks-heading">&gt; weekly-tracks</h2>
+					<div class="term-switch-group" role="group" aria-label="Schedule term">
+						<button type="button" class="term-switch" data-term="fall">Fall 2026</button>
+						<button type="button" class="term-switch" data-term="winter">Winter 2027</button>
+					</div>
+				</div>
+				<div class="track-columns track-single">
+					<div class="track-col track-thu">
+						<header class="track-header">
+							<span class="pill pill-public">Thursday · General Meeting</span>
+							<p>Visualization Lab (PSC B006) · 6:10–8:00</p>
+						</header>
+						<ol class="session-list">
+							<li>
+								<div class="session-when">Jan 7</div>
+								<div class="session-body">
+									<strong>Networking with Wireshark</strong>
+									<span class="owner">Static CTFd challenges with pcaps and Wireshark</span>
+								</div>
+							</li>
+							<li>
+								<div class="session-when">Jan 14</div>
+								<div class="session-body">
+									<strong>Cryptography</strong>
+									<span class="owner">Static CTFd crypto challenges</span>
+								</div>
+							</li>
+							<li class="session-special">
+								<div class="session-when">Jan 21</div>
+								<div class="session-body">
+									<strong>Winter Term Conference</strong>
+									<span class="owner">Zeina Boulos (catch-up, recon workshop)</span>
+								</div>
+							</li>
+							<li>
+								<div class="session-when">Jan 28</div>
+								<div class="session-body">
+									<strong>Open Source Intelligence (OSINT)</strong>
+									<span class="owner">OSINT combined with stego and forensics</span>
+								</div>
+							</li>
+							<li>
+								<div class="session-when">Feb 4</div>
+								<div class="session-body">
+									<strong>Web Security</strong>
+									<span class="owner">Self-guided Snipe-IT lab</span>
+								</div>
+							</li>
+							<li class="session-special">
+								<div class="session-when">Feb 11</div>
+								<div class="session-body">
+									<strong>Winter Term Partnership</strong>
+								</div>
+							</li>
+							<li class="session-special">
+								<div class="session-when">Feb 18</div>
+								<div class="session-body">
+									<strong>Winter Term CTF Prep</strong>
+									<span class="owner">CTF sprints as LACTF practice</span>
+								</div>
+							</li>
+							<li class="session-special">
+								<div class="session-when">Feb 25</div>
+								<div class="session-body">
+									<strong>Winter Term Summit</strong>
+								</div>
+							</li>
+							<li>
+								<div class="session-when">Mar 4</div>
+								<div class="session-body">
+									<strong>Binary/Reverse Engineering</strong>
+									<span class="owner">Static CTFd reversing challenges</span>
+								</div>
+							</li>
+							<li class="session-special">
+								<div class="session-when">Mar 11</div>
+								<div class="session-body">
+									<strong>Winter Term Conference</strong>
+								</div>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</section>
+			</div>
+
 			<section class="live-calendar" aria-labelledby="live-cal-heading">
 				<h2 id="live-cal-heading">&gt; live-google-calendar</h2>
 				<p class="section-note">
@@ -249,6 +357,52 @@
 			<li><a href="https://catalog.uoregon.edu/arts-sciences/school-computer-data-sciences/computer-science/bs-cybersecurity/" target="_blank" rel="noopener">Cyber Major</a></li>
 		</ul>
 	</details>
+	<script>
+	(function () {
+		var panels = {
+			fall: document.getElementById("term-fall"),
+			winter: document.getElementById("term-winter")
+		};
+		function pacificDay() {
+			return new Intl.DateTimeFormat("en-CA", {
+				timeZone: "America/Los_Angeles",
+				year: "numeric",
+				month: "2-digit",
+				day: "2-digit"
+			}).format(new Date());
+		}
+		// The default term moves to the next term on the day after finals week ends.
+		// Fall 2026 finals end Fri Dec 11, 2026. Winter 2027 finals end Fri Mar 19, 2027.
+		function currentTerm() {
+			var day = pacificDay();
+			if (day < "2026-12-12") return "fall";
+			if (day < "2027-03-20") return "winter";
+			if (panels.spring) return "spring";
+			return "winter";
+		}
+		function show(term) {
+			if (!panels[term]) term = currentTerm();
+			if (!panels[term]) term = "winter";
+			Object.keys(panels).forEach(function (key) {
+				panels[key].hidden = key !== term;
+			});
+			document.querySelectorAll(".term-switch").forEach(function (btn) {
+				var on = btn.getAttribute("data-term") === term;
+				btn.classList.toggle("is-current", on);
+				btn.setAttribute("aria-pressed", on ? "true" : "false");
+			});
+		}
+		document.querySelectorAll(".term-switch").forEach(function (btn) {
+			btn.addEventListener("click", function () {
+				var term = btn.getAttribute("data-term");
+				show(term);
+				if (history.replaceState) history.replaceState(null, "", "#" + term);
+			});
+		});
+		var hash = location.hash.replace("#", "");
+		show(panels[hash] ? hash : currentTerm());
+	})();
+	</script>
 	<script>document.addEventListener("click",function(e){var m=document.querySelector(".join-menu");if(m&&m.open&&!m.contains(e.target))m.open=false;});</script>
 </body>
 
