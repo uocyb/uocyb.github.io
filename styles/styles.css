@@ -1432,3 +1432,61 @@ summary {
     color: #FEE123;
   }
 }
+
+
+/* Term switch beside the weekly-tracks heading on the calendar page */
+.tracks-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-right: 15px;
+}
+
+.tracks-heading-row h2 {
+  margin-bottom: 0;
+}
+
+.term-switch-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.term-switch {
+  font-family: "Red Hat Mono", monospace;
+  font-weight: 600;
+  font-size: 14pt;
+  padding: 8px 16px;
+  border: 3px solid #154733;
+  background: #FEE123;
+  color: #154733;
+  cursor: pointer;
+}
+
+.term-switch.is-current {
+  box-shadow: inset 0 0 0 2px #154733;
+}
+
+.term-switch:hover,
+.term-switch:focus-visible {
+  background: #154733;
+  color: #FEE123;
+}
+
+.term-panel[hidden] {
+  display: none;
+}
+
+.track-columns.track-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 600px) {
+  .tracks-heading-row {
+    margin-right: 10px;
+    padding-right: 0;
+  }
+}
